@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Волонтерские мероприятия{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: #f4f4f4;
+        }
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .footer {
+            background: #34495e;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1><a href="{% url 'home' %}" style="color: white; text-decoration: none;">Волонтерские мероприятия</a></h1>
+            <ul class="nav-links">
+                {% if user.is_authenticated %}
+                    <li>Привет, {{ user.username }}!</li>
+                    <li><a href="{% url 'logout' %}">Выйти</a></li>
+                    {% if user.is_staff %}
+                        <li><a href="/admin/">Админка</a></li>
+                    {% endif %}
+                {% else %}
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+<ul class="nav-links">
+    <li><a href="{% url 'event_list' %}">Мероприятия</a></li>
+    <li><a href="{% url 'event_search' %}">Поиск</a></li>
+    {% if user.is_authenticated %}
+        <li>Привет, {{ user.username }}!</li>
+        <li><a href="{% url 'logout' %}">Выйти</a></li>
+        {% if user.is_staff %}
+            <li><a href="/admin/">Админка</a></li>
+        {% endif %}
+    {% else %}
+        <li><a href="{% url 'login' %}">Войти</a></li>
+    {% endif %}
+</ul>
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Волонтерские мероприятия. Лабораторная работа.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+    <h1>Добро пожаловать в систему волонтерских мероприятий!</h1>
+    
+    {% if user.is_authenticated %}
+        <div style="margin: 2rem 0;">
+            <h2>Привет, {{ user.username }}!</h2>
+            <p>Вы успешно вошли в систему.</p>
+            <div style="margin: 2rem 0;">
+                <a href="/events/" style="background: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 0 10px;">
+                    Смотреть мероприятия
+                </a>
+                {% if user.is_staff %}
+                <a href="/admin/" style="background: #e74c3c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 0 10px;">
+                    Админ панель
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div style="margin: 2rem 0;">
+            <h2>Начните работу с системой</h2>
+            <p>Войдите в систему чтобы получить доступ к мероприятиям</p>
+            <div style="margin: 2rem 0;">
+                <a href="{% url 'login' %}" style="background: #27ae60; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+                    Войти в систему
+                </a>
+            </div>
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin: 2rem 0; text-align: left;">
+                <h3>Гостевой доступ:</h3>
+                <p>Логин: guest / Пароль: guest123</p>
+                <p><strong>Для доступа к админке:</strong></p>
+                <p>Логин: admin / Пароль: admin123</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

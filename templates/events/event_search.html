@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h1>Поиск мероприятий</h1>
+    
+    <!-- Форма поиска и фильтрации -->
+    <div style="background: white; padding: 1.5rem; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+        <form method="get" action="{% url 'event_search' %}">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Поиск:</label>
+                    <input type="text" name="q" value="{{ query }}" placeholder="Название или описание..." 
+                           style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Категория:</label>
+                    <select name="category" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">Все категории</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Дата:</label>
+                    <select name="date" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">Все мероприятия</option>
+                        <option value="future" {% if selected_date == 'future' %}selected{% endif %}>Будущие</option>
+                        <option value="past" {% if selected_date == 'past' %}selected{% endif %}>Прошедшие</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <button type="submit" style="background: #3498db; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">
+                        Найти
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Результаты поиска -->
+    {% if events %}
+        <h2>Найдено мероприятий: {{ events.count }}</h2>
+        {% for event in events %}
+        <div style="background: white; padding: 1rem; margin: 1rem 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3><a href="{% url 'event_detail' event.id %}" style="text-decoration: none; color: #2c3e50;">{{ event.title }}</a></h3>
+            <p><strong>Дата:</strong> {{ event.event_date }}</p>
+            <p><strong>Место:</strong> {{ event.location }}</p>
+            <p><strong>Категория:</strong> {{ event.category.name }}</p>
+            <p><strong>Требуется волонтеров:</strong> {{ event.required_volunteers }}</p>
+            <p>{{ event.description|truncatewords:30 }}</p>
+            <a href="{% url 'event_detail' event.id %}" style="color: #3498db;">Подробнее →</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 2rem;">
+            <h3>Мероприятия не найдены</h3>
+            <p>Попробуйте изменить параметры поиска</p>
+        </div>
+    {% endif %}
+    
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'event_list' %}" style="color: #3498db;">← Вернуться к полному списку мероприятий</a>
+    </div>
+</div>
+{% endblock %}

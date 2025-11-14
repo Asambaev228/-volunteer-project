@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; padding: 2rem;">
+    <h2>Вход в систему</h2>
+    
+    <form method="post" style="margin: 1rem 0;">
+        {% csrf_token %}
+        <div style="margin: 1rem 0;">
+            <label>Имя пользователя:</label>
+            <input type="text" name="username" style="width: 100%; padding: 8px; margin: 5px 0;">
+        </div>
+        <div style="margin: 1rem 0;">
+            <label>Пароль:</label>
+            <input type="password" name="password" style="width: 100%; padding: 8px; margin: 5px 0;">
+        </div>
+        <button type="submit" style="background: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; width: 100%;">
+            Войти
+        </button>
+    </form>
+
+    <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+        <h4>Тестовые аккаунты:</h4>
+        <p><strong>Гость:</strong> guest / guest123</p>
+        <p><strong>Админ:</strong> admin / admin123</p>
+    </div>
+</div>
+{% endblock %}

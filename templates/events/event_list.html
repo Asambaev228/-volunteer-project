@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h1>Список мероприятий</h1>
+    
+    {% if events %}
+        {% for event in events %}
+        <div style="background: white; padding: 1rem; margin: 1rem 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3><a href="{% url 'event_detail' event.id %}" style="text-decoration: none; color: #2c3e50;">{{ event.title }}</a></h3>
+            <p><strong>Дата:</strong> {{ event.event_date }}</p>
+            <p><strong>Место:</strong> {{ event.location }}</p>
+            <p><strong>Категория:</strong> {{ event.category.name }}</p>
+            <p><strong>Требуется волонтеров:</strong> {{ event.required_volunteers }}</p>
+            <p>{{ event.description|truncatewords:30 }}</p>
+            <a href="{% url 'event_detail' event.id %}" style="color: #3498db;">Подробнее →</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Пока нет доступных мероприятий.</p>
+    {% endif %}
+</div>
+{% endblock %}
